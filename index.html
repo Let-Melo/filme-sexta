@@ -1,0 +1,75 @@
+<!DOCTYPE html> 
+<html lang="pt-BR"> <!--Determina linguagem-->
+<head> <!--Informações básicas-->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filme de Sexta a Noite</title>
+
+  <!-- Pré-conexão para carregar a fonte mais rápido -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- Folha de estilo da fonte Inter -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+
+  <!-- SEU arquivo de estilos -->
+  <link rel="stylesheet" href="style.css">
+
+<body>
+  <header> <!-- Cabeçalho da página -->
+    <h1>Filme de Sexta a Noite</h1>
+    <nav> <!-- Navegação básica-->
+      <a href="#">Início</a>
+      <a href="#">Favoritos</a>
+    </nav>
+    <button id="theme-toggle" aria-label="Alternar tema">🌙</button> <!-- Botão para alternar o tema -->
+  </header>
+
+  <main>
+    <section aria-labelledby="search-title">
+      <h2 id="search-title">Buscar filmes</h2>
+        <form id="search-form">
+            <label for="search-input">Título do filme:</label>
+            <input type="text" id="search-input" name="query" placeholder="Ex: Matrix" required>
+            <button type="submit">Buscar</button>
+        </form>
+    </section>
+
+    <section aria-labelledby="results-title">
+      <h2 id="results-title">Resultados</h2>
+      <div id="movie-container">
+        <ul id="movie-list" class="movie-grid">
+            <li>
+            <article>
+            <img src="..." alt="Pôster do filme ...">
+            <h3>Título</h3>
+            <p>Ano: 2023</p>
+            <button>Favoritar</button>
+            </article>
+            </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer> <!-- Rodapé da página -->
+    <p>Dados fornecidos pela <a href="https://www.omdbapi.com" target="_blank">OMDb API</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+<!--Explicação didática:
+
+<!DOCTYPE html> informa ao navegador que é HTML5.
+
+<html lang="pt-BR"> ajuda na acessibilidade e SEO.
+
+As tags semânticas (<header>, <nav>, <main>, <section>,
+<footer>) estruturam o conteúdo de forma significativa,
+não apenas visual. Usamos aria-labelledby para melhorar
+a acessibilidade.
+
+O <script> no final do <body> garante que o DOM seja
+carregado antes da execução do JavaScript.-->>

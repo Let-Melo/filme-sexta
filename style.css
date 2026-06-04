@@ -1,0 +1,351 @@
+/* Variáveis e reset */
+:root {
+  --primary-color: #0f172a;       /* azul escuro elegante */
+  --secondary-color: #201de1a8;     /* rosa queimado vibrante */
+  --accent-color: #10682bd0;        /* dourado para destaques */
+  --card-bg: #586e77b9;
+  --padding: 1rem;
+  --radius: 8px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Box Model simplificado */
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-image: url('img/fundo2.png');
+  background-repeat: no-repeat; /* Evita que a imagem se repita */
+  background-size: cover; /* Faz a imagem cobrir toda a tela */
+  background-position: center; /* Centraliza a imagem */
+  color: #ebe6e7;
+  line-height: 1.6;
+}
+
+/*Explicação: 
+
+box-sizing: border-box;
+faz com que padding e border sejam incluídos na
+largura/altura definida. Facilita o controle do Box Model.
+
+Variáveis CSS (:root) centralizam cores e medidas, tornando
+a manutenção fácil.
+
+O seletor universal * reseta margens e paddings padrão.
+*/
+
+header {
+  background: linear-gradient(135deg, var(--primary-color), #9fe8f58a);
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(10px); /* efeito vidro fosco */
+  background-color: rgba(15, 23, 42, 0.9); /* fallback */
+}
+
+/*display: flex no header e
+justify-content: space-between alinha título e navegação.*/
+
+header h1 {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  font-size: 1.8rem;
+}
+
+nav a {
+  color: rgb(194, 190, 190);
+  text-decoration: none;
+  margin-left: 1.5rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  transition: var(--transition);
+}
+
+nav a:hover {
+  background: rgba(255,255,255,0.15);
+  transform: translateY(-2px);
+}
+
+main {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 var(--padding);
+}
+
+.movie-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  list-style: none;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+/*Entendendo Flexbox:
+
+display: flex no pai transforma os filhos em itens flexíveis.
+flex-wrap: wrap permite que os itens quebrem para a linha seguinte.
+gap: cria espaçamento uniforme. */
+
+.movie-grid li {
+  flex: 1 1 250px; /* cresce, encolhe, base */
+  max-width: 300px;
+}
+
+/*A propriedade flex no filho é atalho para flex-grow,
+flex-shrink, flex-basis.*/
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+  list-style: none;
+}
+
+/*auto-fill e minmax fazem a mágica responsiva: a grade cria
+automaticamente quantas colunas couberem, respeitando o
+mínimo de 250px e expandindo igualmente.*/
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+  .movie-grid {
+    grid-template-columns: 1fr; /* uma única coluna */
+  }
+}
+
+.movie-grid article {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.movie-grid article:hover {
+  transform: translateY(-5px);
+}
+
+.movie-grid img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.movie-grid h3 {
+  padding: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.movie-grid p {
+  padding: 0 0.5rem 0.5rem;
+}
+
+.movie-grid button {
+  margin: auto 0.5rem 0.5rem;
+  padding: 0.3rem;
+  background-color: var(--secondary-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.movie-grid button.favorited {
+  background-color: #62bd19d0;
+  color: black;
+}
+
+footer {
+  text-align: center;
+  padding: 2rem;
+  margin-top: 3rem;
+  background: var(--primary-color);
+  color: white;
+  border-top: 4px solid var(--secondary-color);
+}
+
+footer a {
+  color: var(--accent-color);
+  text-decoration: underline;
+}
+
+/*Formulário estilizado*/
+
+#search-form {
+  display: flex;
+  gap: 0.75rem;
+  margin: 2rem 0;
+  background: var(--card-bg);
+  padding: 0.5rem;
+  border-radius: 50px;
+  box-shadow: var(--shadow-sm);
+  align-items: center;
+}
+
+#search-form input {
+  flex: 1;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 50px;
+  outline: none;
+  background: transparent;
+}
+
+#search-form input:focus {
+  box-shadow: 0 0 0 3px rgba(45, 42, 224, 0.3);
+}
+
+#search-form button {
+  background: #102f68d0;
+  color: white;
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+#search-form button:hover {
+  background: #033a2ed0;
+  transform: scale(1.03);
+}
+
+/*Dica didática: :focus é um pseudo-seletor importante
+para acessibilidade. Mostre como a tecla Tab funciona agora.*/
+
+/*Edição dos cards*/
+
+.movie-grid article {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.movie-grid article:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-md);
+}
+
+.movie-grid img {
+  width: 100%;
+  aspect-ratio: 2/3;        /* proporção de pôster */
+  object-fit: cover;        /* evita distorção */
+  transition: transform 0.3s ease;
+}
+
+.movie-grid article:hover img {
+  transform: scale(1.04);
+}
+
+.movie-grid h3 {
+  padding: 0.75rem 1rem 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.movie-grid p {
+  padding: 0.25rem 1rem 0.75rem;
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+.movie-grid button {
+  margin: auto 1rem 1rem;
+  padding: 0.5rem;
+  background: transparent;
+  border: 2px solid var(--secondary-color);
+  color: var(--secondary-color);
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.movie-grid button:hover {
+  background: var(--secondary-color);
+  color: white;
+}
+
+.movie-grid button.favorited {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #0f172a;
+}
+
+/*Nota didática: aspect-ratio e object-fit são propriedades
+modernas que evitam cortes estranhos nas imagens.
+As transições suavizam as interações.*/
+
+/*Experiencia em Mobile*/
+
+@media (max-width: 640px) {
+  header {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+  
+  #search-form {
+    flex-direction: column;
+    background: none;
+    box-shadow: none;
+    padding: 0;
+  }
+  
+  #search-form input {
+    width: 100%;
+    background: white;
+    box-shadow: var(--shadow-sm);
+  }
+  
+  #search-form button {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .movie-grid {
+    grid-template-columns: 1fr;  /* força coluna única */
+  }
+}
+
+/*Modo Escuro*/
+
+body.dark {
+  background-image: url('img/fundo1.png');
+  --bg-color: #0f172a;
+  --card-bg: #1e293bbd;
+  --text-color: #e2e8f0;
+  --text-light: #94a3b8;
+  --primary-color: #1e293b;
+}
+body.dark header {
+  background: linear-gradient(135deg, #0f172a, #020617);
+}
+body.dark .movie-grid article {
+  border-color: #334155;
+}

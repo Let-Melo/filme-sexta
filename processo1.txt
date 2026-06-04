@@ -1,0 +1,372 @@
+UNIDADES QUE VISEI FOCAR O MÁXIMO COM ESTE PROJETO - PRIMEIRA PARTE
+
+NIDADE DIDÁTICA I – FUNDAMENTOS DA WEB E ESTRUTURAÇÃO COM HTML5
+● OBJETO DE CONHECIMENTO 651: INTRODUÇÃO À ARQUITETURA WEB: CLIENTE-SERVIDOR, 
+HTTP/HTTPS E O CICLO DE UMA REQUISIÇÃO.
+● OBJETO DE CONHECIMENTO 652: HTML5 (PARTE 1): ESTRUTURA BÁSICA DE UM DOCUMENTO, 
+PRINCIPAIS TAGS SEMÂNTICAS.
+● OBJETO DE CONHECIMENTO 653: HTML5 (PARTE 2): TAGS DE TEXTO, LISTAS, LINKS, IMAGENS 
+E INTRODUÇÃO A FORMULÁRIOS.
+
+UNIDADE DIDÁTICA II - ESTILIZAÇÃO E LAYOUTS RESPONSIVOS COM CSS3
+● OBJETO DE CONHECIMENTO 654: CSS3 (PARTE 1): INTRODUÇÃO À ESTILIZAÇÃO. SELETORES, 
+PROPRIEDADES E O CONCEITO DE BOX MODEL.
+● OBJETO DE CONHECIMENTO 655: CSS3 (PARTE 2): POSICIONAMENTO DE ELEMENTOS E 
+DISPLAY.
+● OBJETO DE CONHECIMENTO 656: LAYOUTS COM FLEXBOX: CONSTRUÇÃO DE LAYOUTS 
+FLEXÍVEIS.
+● OBJETO DE CONHECIMENTO 657: LAYOUTS COM GRID E WEB RESPONSIVA: CRIAÇÃO DE 
+LAYOUTS EM GRADE E USO DE MEDIA QUERIES.
+● OBJETO DE CONHECIMENTO 658: FRAMEWORK BOOTSTRAP: INTRODUÇÃO AO BOOTSTRAP.
+
+UNIDADE DIDÁTICA III -  JAVASCRIPT - DINAMISMO E INTERATIVIDADE NO FRONT-END
+● OBJETO DE CONHECIMENTO 659: INTRODUÇÃO AO JAVASCRIPT: SINTAXE BÁSICA, VARIÁVEIS, 
+TIPOS DE DADOS E OPERADORES.
+● OBJETO DE CONHECIMENTO 660: ESTRUTURAS DE CONTROLE E FUNÇÕES: CONDICIONAIS, 
+LAÇOS E FUNÇÕES.
+● OBJETO DE CONHECIMENTO 661: JAVASCRIPT NO NAVEGADOR (DOM): SELECIONANDO E 
+MANIPULANDO ELEMENTOS.
+● OBJETO DE CONHECIMENTO 662: EVENTOS: TRABALHANDO COM EVENTOS DO USUÁRIO.
+● OBJETO DE CONHECIMENTO 663: JAVASCRIPT ASSÍNCRONO: PROMISES E FETCH API.
+
+------------------------------------------------------------------
+
+Esta é uma aplicação web de página única (SPA) que permite buscar filmes na OMDb API, exibir os resultados em cards interativos e salvar favoritos no navegador. Durante a construção, aplicamos todos os tópicos das três unidades didáticas da sua disciplina de Tecnologia Web.
+
+O projeto é composto por três arquivos principais:
+
+index.html – a estrutura semântica da página
+style.css – toda a estilização e layout responsivo
+script.js – a lógica de interação e comunicação com a API
+
+1. UNIDADE DIDÁTICA I – FUNDAMENTOS DA WEB E HTML5
+
+Objeto 651: Arquitetura Web (cliente-servidor, HTTP/HTTPS, ciclo de requisição)
+Conceitos aplicados:
+
+Cliente-servidor:
+Ao usar a extensão Live Server no VSCode, seu navegador (cliente) solicita o arquivo index.html a um servidor local (http://127.0.0.1:5500). Esse é o modelo básico da web: o cliente faz um pedido e o servidor responde com os recursos (HTML, CSS, JS).
+
+HTTP e HTTPS:
+Quando seu JavaScript chama fetch('https://www.omdbapi.com/...'), ele faz uma requisição HTTP (HyperText Transfer Protocol) segura, pois usa HTTPS (a letra "S" indica que a comunicação é criptografada com SSL/TLS).
+
+Ciclo de uma requisição:
+
+O navegador digita a URL (ou o fetch é executado).
+Uma requisição GET é enviada ao servidor da OMDb.
+O servidor processa o pedido, verifica a chave de API (apikey).
+Se válida, retorna um código de status (ex.: 200 OK) e um corpo em JSON.
+O JavaScript interpreta a resposta e atualiza a página.
+Quando ocorreu erro 401 Unauthorized, vimos na aba Network do DevTools como o servidor recusou a requisição por chave inválida. Isso ilustra os códigos de status HTTP (2xx sucesso, 4xx erro do cliente, 5xx erro do servidor).
+
+Objeto 652: HTML5 – Estrutura básica e tags semânticas
+No index.html, usamos uma estrutura limpa e semântica:
+
+html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filme de Sexta a Noite</title>
+  <!-- links para CSS -->
+</head>
+<body>
+  <header>...</header>
+  <main>
+    <section>...</section>
+  </main>
+  <footer>...</footer>
+  <script src="script.js"></script>
+</body>
+</html>
+
+Termos explicados:
+
+<!DOCTYPE html>: declara que o documento é HTML5.
+<html lang="pt-BR">: define o idioma, importante para leitores de tela e SEO.
+<meta charset="UTF-8">: garante a exibição correta de caracteres acentuados.
+<meta name="viewport" ...>: essencial para responsividade em dispositivos móveis.
+Tags semânticas dão significado ao conteúdo, não apenas forma:
+<header>: cabeçalho da página ou de uma seção.
+<nav>: bloco de navegação principal.
+<main>: conteúdo principal e único da página.
+<section>: agrupamento temático de conteúdo, geralmente com um título (<h1> a <h6>).
+<footer>: rodapé, com informações de copyright e links.
+Acessibilidade: usamos aria-labelledby para associar um título a uma seção, auxiliando tecnologias assistivas.
+
+Objeto 653: HTML5 – Tags de texto, listas, links, imagens e formulários
+Dentro da nossa página, inserimos:
+
+Formulário de busca:
+
+html
+<form id="search-form">
+  <label for="search-input">Título do filme:</label>
+  <input type="text" id="search-input" name="query" placeholder="Ex: Matrix" required>
+  <button type="submit">Buscar</button>
+</form>
+
+<form>: contêiner de controles interativos. O atributo id é usado para manipulação via JavaScript.
+<label for="..."> associado ao <input> melhora a usabilidade: clicar no label foca o campo.
+<input type="text">: campo de texto simples. O atributo required impede o envio vazio.
+<button type="submit">: dispara o evento de submissão do formulário.
+
+Lista de resultados:
+Apesar de a lista ser gerada dinamicamente com JavaScript, a estrutura que foi criada no DOM é:
+
+html
+<ul id="movie-list" class="movie-grid">
+  <li>
+    <article>
+      <img src="..." alt="Pôster do filme ...">
+      <h3>Título</h3>
+      <p>Ano: 2023</p>
+      <button>Favoritar</button>
+    </article>
+  </li>
+</ul>
+
+<ul> / <li>: lista não ordenada, semanticamente correta para uma coleção de itens.
+<article>: representa um conteúdo independente e autocontido (cada filme).
+<img>: exibe a imagem do pôster. O atributo alt é obrigatório para acessibilidade (descreve a imagem caso ela não carregue).
+<h3>: título do filme.
+<p>: parágrafo com o ano.
+
+Links: no rodapé, temos um link externo para a OMDb API usando <a href="..." target="_blank">, que abre em nova aba.
+
+2. UNIDADE DIDÁTICA II – ESTILIZAÇÃO E LAYOUTS RESPONSIVOS COM CSS3
+
+Objeto 654: CSS3 – Introdução à estilização: seletores, propriedades e Box Model
+No arquivo style.css, comecei com um reset e variáveis:
+//antes de fazer mudanças como acrescentar imagens de fundo e mudar paleta
+css
+:root {
+  --primary-color: #0f172a;
+  --secondary-color: #e11d48;
+  --bg-color: #f8fafc;
+  --radius: 12px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-color);
+}
+
+Termos explicados:
+
+:root – pseudo-classe que representa o elemento raiz (<html>) e é ideal para declarar variáveis CSS (também chamadas de custom properties). São reutilizáveis em todo o código.
+Seletores: * (universal) seleciona todos os elementos; body seleciona o corpo; classes (.classe), IDs (#id).
+box-sizing: border-box; – altera o Box Model padrão: faz com que padding e border sejam incluídos na largura/altura definida, evitando que os elementos "estourem" o layout.
+Propriedades: definem cor (color, background), espaçamento (margin, padding), bordas arredondadas (border-radius), sombras (box-shadow), transições (transition).
+
+Objeto 655: Posicionamento de elementos e display
+
+Aplicado diferentes técnicas de posicionamento:
+
+position: sticky; top: 0; no <header>
+Faz o cabeçalho "grudar" no topo da janela quando a página é rolada. Funciona como relative até que o elemento atinja o ponto definido (top: 0), depois se comporta como fixed. Usamos z-index: 100 para garantir que fique sobre outros elementos.
+
+display: flex; no header
+Transforma o cabeçalho em um container flexível, permitindo alinhar horizontalmente o título e a navegação com justify-content: space-between (espaço máximo entre eles).
+
+display: flex; no formulário de busca e nos cards (flex-direction: column;) mostram a versatilidade do Flexbox.
+
+Objeto 656: Layouts com Flexbox
+
+Embora de inicio se tenha optado por CSS Grid para os cards, em vários pontos foi usado Flexbox:
+
+No container dos cards (.movie-grid), definimos display: grid, mas poderíamos ter usado display: flex; flex-wrap: wrap; gap: 1.5rem;. A diferença é que o Flexbox é unidimensional (melhor para linhas ou colunas), enquanto o Grid é bidimensional.
+
+Dentro de cada card, o <article> usa display: flex; flex-direction: column; para empilhar verticalmente os elementos (imagem, título, ano, botão).
+
+O cabeçalho e o formulário também usam Flexbox.
+
+Conceitos-chave do Flexbox:
+
+Container flex: elemento com display: flex.
+Itens flex: seus filhos diretos.
+Eixo principal e eixo transversal: definidos por flex-direction (padrão: horizontal).
+justify-content: alinhamento ao longo do eixo principal.
+align-items: alinhamento no eixo transversal.
+flex-wrap: wrap: permite que itens quebrem para a linha seguinte quando não há espaço.
+
+Objeto 657: Layouts com CSS Grid e Web Responsiva (Media Queries)
+
+Incrementado o CSS Grid no contêiner da lista de filmes:
+
+css
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+Explicação:
+
+display: grid: ativa o Grid Layout.
+grid-template-columns: define quantas colunas a grade terá.
+repeat(auto-fill, minmax(250px, 1fr)):
+auto-fill: preenche automaticamente a linha com tantas colunas quantas couberem.
+minmax(250px, 1fr): cada coluna terá no mínimo 250px e no máximo 1 fração do espaço restante. Isso faz com que, em telas largas, sobre mais espaço para cada card; em telas menores, os cards encolhem até o limite mínimo, forçando a quebra para menos colunas. É uma forma inteligente de responsividade sem media queries explícitas para o grid.
+
+Media Queries foram usadas para ajustes extras:
+
+css
+@media (max-width: 640px) {
+  header { flex-direction: column; }
+  .movie-grid { grid-template-columns: 1fr; }
+}
+@media (condição): aplica regras CSS apenas quando a condição é verdadeira (aqui, quando a largura da viewport é no máximo 640px).
+
+Mudado o cabeçalho para coluna e forçamos uma única coluna nos filmes.
+Web Responsiva é o conjunto de técnicas que permitem que o layout se adapte a diferentes tamanhos de tela. Combinamos Grid fluido + media queries para isso.
+
+Objeto 658: Framework Bootstrap
+
+Não foi incluso o Bootstrap diretamente no código final, mas durante as instruções eu mencionei como ele poderia ser usado como alternativa. Por exemplo, poderia importar o Bootstrap via CDN e substituir nosso CSS personalizado por classes como container, row, col-md-4, btn, btn-primary. Ele agiliza o desenvolvimento, mas para fins didáticos optamos por CSS puro, consolidando o aprendizado.
+
+3. UNIDADE DIDÁTICA III – JAVASCRIPT: DINAMISMO E INTERATIVIDADE
+
+Objeto 659: Introdução ao JavaScript – sintaxe, variáveis, tipos de dados e operadores
+No início do script.js:
+
+javascript
+const apiKey = 'SUA_CHAVE';
+const baseUrl = 'https://www.omdbapi.com/';
+let favorites = [];
+
+const: declara uma constante (valor que não muda). Ex.: a URL base não será alterada.
+let: declara uma variável que pode ser reatribuída. Ex.: a lista de favoritos muda conforme o usuário interage.
+
+Tipos de dados:
+
+string (texto): 'SUA_CHAVE', 'https://...'.
+number: ano, índice de array.
+boolean: true / false (resultado de condições).
+array: [] lista ordenada de valores, usada em favorites.
+object: cada filme favorito é um objeto com propriedades imdbID, title, etc.
+Operadores: = (atribuição), === (igualdade estrita), !== (diferença), + (concatenação de strings), && (E lógico), || (OU lógico).
+
+Objeto 660: Estruturas de controle e funções
+
+Criação de funções como fetchMovies, displayMovies, toggleFavorite.
+
+Estruturas de controle:
+
+if/else: usado em várias partes, como verificar se a resposta da API foi bem-sucedida (if (!response.ok)) ou se um filme já está nos favoritos.
+try/catch: bloco que tenta executar um código; se ocorrer um erro, o catch captura e trata, evitando que a aplicação quebre. Excelente para operações assíncronas e rede.
+forEach: método de array que executa uma função para cada elemento. Ex.: movies.forEach(movie => { ... }) para construir os cards.
+findIndex: retorna o índice do primeiro elemento que satisfaz uma condição, ou -1 se não encontrado. Usamos para saber se um filme já é favorito.
+
+Funções:
+
+Declaração de função assíncrona: async function fetchMovies(query) { ... }.
+A palavra-chave async permite usar await dentro dela, pausando a execução até que uma Promise seja resolvida.
+
+Arrow functions: (e) => { ... } são uma sintaxe concisa para funções anônimas, muito usadas em callbacks de eventos e métodos de array.
+Parâmetros e retorno: funções recebem dados (ex.: query), processam e retornam um valor (ex.: array de filmes).
+
+Objeto 661: JavaScript no navegador (DOM)
+
+DOM (Document Object Model) é a representação em árvore de todos os elementos HTML. Com JavaScript podemos selecionar, modificar, criar e remover nós.
+
+No projeto, usa intensamente:
+
+Seleção de elementos:
+
+javascript
+document.getElementById('movie-list')
+document.querySelector('h3')
+getElementById é rápido e direto; querySelector permite seletores CSS complexos.
+
+Criação dinâmica de elementos:
+
+javascript
+const li = document.createElement('li');
+const article = document.createElement('article');
+img.src = movie.Poster;
+createElement gera um novo nó. Depois configuramos suas propriedades (src, textContent, classList).
+
+Inserção no DOM:
+
+javascript
+article.appendChild(img);
+movieList.appendChild(li);
+appendChild adiciona um elemento como filho de outro. Também usamos innerHTML (quando mostramos "Nenhum filme encontrado") – mais simples, mas deve ser usado com cuidado para evitar riscos de segurança (não inserimos conteúdo do usuário).
+
+Objeto 662: Eventos
+
+Eventos são ações do usuário (ou do navegador) que podemos "ouvir" e responder.
+
+No código:
+
+DOMContentLoaded: disparado quando o HTML foi completamente carregado e o DOM está pronto. Usamos para carregar os favoritos salvos.
+
+javascript
+document.addEventListener('DOMContentLoaded', loadFavorites);
+submit no formulário:
+
+javascript
+document.getElementById('search-form').addEventListener('submit', async (e) => {
+  e.preventDefault(); // impede o recarregamento da página (comportamento padrão)
+  ...
+});
+
+click no botão de favoritar:
+
+Cada botão recebe um listener. Usamos event.target para identificar qual botão foi clicado e extrair seu dataset.imdbID.
+Delegação de eventos: não aplicada diretamente, mas seria uma boa prática: em vez de adicionar listener a cada botão individual, poderíamos colocar um listener no contêiner e verificar o target. Entretanto, como criamos os botões dinamicamente e já adicionamos o listener no momento da criação, está funcional.
+
+Objeto 663: JavaScript Assíncrono – Promises e Fetch API
+
+Assincronismo é a capacidade de executar tarefas sem bloquear a interface, essencial para requisições de rede.
+
+Fetch API: substitui o antigo XMLHttpRequest.
+
+javascript
+const response = await fetch(url);
+
+fetch retorna uma Promise. Uma Promise é um objeto que representa uma operação que ainda não terminou, mas que promete um valor futuro.
+async/await: sintaxe moderna que simplifica o trabalho com Promises.
+await pausa a execução da função async até a Promise resolver.
+
+Usa o try/catch para capturar erros de rede ou da API.
+
+Fluxo da requisição:
+
+fetch(url) faz a requisição HTTP.
+await response.json() converte o corpo da resposta (JSON) em um objeto JavaScript.
+Verificamos a propriedade Response da OMDb ("True" ou "False").
+Retornamos o array Search com os filmes.
+Tratamento de erros: se response.ok for false ou a API retornar erro, lançamos uma exceção com throw new Error(...), que é capturada pelo catch e exibida ao usuário.
+
+Persistência com localStorage (tópico extra, mas relacionado)
+
+Embora não listado explicitamente na ementa, usamos localStorage para praticar mais JavaScript:
+
+localStorage.setItem('chave', valor) – armazena uma string.
+JSON.stringify(favorites) – converte o array de objetos em string.
+JSON.parse(stored) – reconverte a string para objeto/array.
+localStorage.getItem('chave') – recupera o valor.
+
+Isso faz com que os favoritos persistam mesmo após fechar o navegador.
+
+Estilização extra: Modo escuro com JavaScript + CSS
+
+Adicionado um botão que alterna a classe dark no <body>. No CSS, definimos variáveis diferentes para o tema escuro:
+
+css
+body.dark {
+  --bg-color: #0f172a;
+  --card-bg: #1e293b;
+  ...
+}
+
+Com JavaScript, document.body.classList.toggle('dark') adiciona/remove a classe. Isso demonstra a sinergia entre as três camadas (HTML estrutura, CSS apresentação, JS comportamento).
